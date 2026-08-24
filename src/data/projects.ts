@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
     solution: "Built a 5-step escrow-protected trade architecture (Buyer Pays Escrow → Kavex Holds Funds → Supplier Ships → Buyer Confirms → Payout Released). Integrated Flutterwave KYB identity verification and implemented a 24/7 RAG-powered AI sourcing assistant to handle quote requests, custom specifications, and trade compliance queries.",
     result: "Successfully digitized B2B export workflows for 2,400+ suppliers, eliminated buyer trade risk through escrow locks, and reduced seller onboarding time from 3 days to under 15 minutes.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Flutterwave API", "OpenAI / Python RAG", "Vercel"],
-    liveUrl: "https://kavex.africa",
+    liveUrl: "https://kavex-eight.vercel.app",
     featured: true,
   },
   {
@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     solution: "Engineered a high-performance Python FastAPI optimization solver service using metaheuristic algorithms tailored for CVRP with time windows. Paired it with an interactive Next.js dashboard featuring live Mapbox GL map tracking, dynamic fleet assignment, and a mobile-optimized driver portal.",
     result: "Cut average fleet fuel consumption by 28% while improving driver on-time delivery metrics to 96.4% across major distribution routes in Lagos and Abuja.",
     techStack: ["Next.js", "TypeScript", "FastAPI", "Python", "OR-Tools", "Mapbox GL", "Supabase Realtime"],
-    liveUrl: "https://routeiq.demo",
+    liveUrl: "https://route-iq-vert.vercel.app",
     featured: true,
   },
   {
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     solution: "Designed a conversational text-to-SQL compiler with robust schema reflection, guardrails against destructive queries, dynamic chart generation (Recharts/Chart.js), and direct CSV/PostgreSQL/Supabase dataset connections.",
     result: "Empowered non-technical stakeholders to query internal metrics in natural language, reducing ad-hoc data requests to engineering by 75% and accelerating executive reporting cycles.",
     techStack: ["Next.js 16", "React 19", "Tailwind CSS", "LangChain / OpenAI", "PostgreSQL", "Supabase", "Recharts"],
-    liveUrl: "https://askmydata.ai",
+    liveUrl: "https://amd-drab.vercel.app",
     featured: true,
   },
   {
@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
     solution: "Created a high-contrast, ultra-responsive digital hub with embedded YouTube/Vimeo live stream integration, clean sermon audio archives, an interactive church calendar, and frictionless Paystack giving.",
     result: "Boosted digital visitor engagement by over 200% and increased online recurring contributions by 140% within the first 60 days post-launch.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Paystack API", "Vercel"],
-    liveUrl: "https://jesusenvoyschurch.org",
+    liveUrl: "https://jesusenvoyschurch.netlify.app",
     featured: true,
   },
 ];
