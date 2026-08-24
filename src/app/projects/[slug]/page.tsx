@@ -67,13 +67,6 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
         )}
       </div>
 
-      {/* Impact Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 p-8 border border-[#27272A] bg-[#0A0A0A]">
-        {project.stats.map((st) => (
-          <StatCounter key={st.label} value={st.value} label={st.label} />
-        ))}
-      </div>
-
       {/* Breakdown: Challenge / Solution / Result */}
       <div className="space-y-12">
         {/* Challenge */}

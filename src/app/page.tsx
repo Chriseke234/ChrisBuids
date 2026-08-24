@@ -69,14 +69,6 @@ export default function HomePage() {
               Explore Projects
             </MagneticButton>
           </div>
-
-          {/* Stats Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-16 border-t border-[#27272A]/50 text-left">
-            <StatCounter value="2,400+" label="Suppliers Onboarded" />
-            <StatCounter value="100k+" label="SQL Queries Run" />
-            <StatCounter value="28%" label="Fuel Efficiency" />
-            <StatCounter value="99.9%" label="System Uptime" />
-          </div>
         </div>
       </section>
 
