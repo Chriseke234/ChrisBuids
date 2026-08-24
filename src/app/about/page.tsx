@@ -60,7 +60,7 @@ export default function AboutPage() {
 
             <div className="pt-4 border-t border-[#27272A]">
               <MagneticButton
-                href="https://wa.me/2349053896589?text=Hi%20Chris,%20I%20read%20your%20About%20page%20and%20want%20to%20talk!"
+                href="https://wa.me/2349030375493?text=Hi%20Chris,%20I%20read%20your%20About%20page%20and%20want%20to%20talk!"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="whatsapp"
@@ -166,17 +166,17 @@ export default function AboutPage() {
             <AsteriskIcon size={14} color="#39FF6A" />
             <span>Ready to work together?</span>
           </div>
-          <h3 className="font-display font-black text-2xl sm:text-3xl text-white uppercase">
+          <h3 className="font-display font-black text-2xl sm:text-3xl text-[#FFFFFF] uppercase">
             Let&apos;s build your product MVP or scale your web app
           </h3>
           <p className="font-mono text-xs text-zinc-400">
-            Send an email to chriseke234@gmail.com or hit me on WhatsApp.
+            Send an email to ekechristopher56@gmail.com or hit me on WhatsApp.
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
           <MagneticButton
-            href="https://wa.me/2349053896589?text=Hi%20Chris,%20let's%20discuss%20a%20project!"
+            href="https://wa.me/2349030375493?text=Hi%20Chris,%20let's%20discuss%20a%20project!"
             target="_blank"
             rel="noopener noreferrer"
             variant="whatsapp"
@@ -184,7 +184,7 @@ export default function AboutPage() {
             <span>WhatsApp Me</span>
           </MagneticButton>
 
-          <MagneticButton href="mailto:chriseke234@gmail.com" variant="outline">
+          <MagneticButton href="mailto:ekechristopher56@gmail.com" variant="outline">
             <span>Send Email</span>
           </MagneticButton>
         </div>

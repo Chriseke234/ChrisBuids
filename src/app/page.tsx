@@ -54,7 +54,7 @@ export default function HomePage() {
           {/* Hero CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <MagneticButton
-              href="https://wa.me/2349053896589?text=Hi%20Chris,%20I'm%20interested%20in%20building%20a%20project%20with%20you!"
+              href="https://wa.me/2349030375493?text=Hi%20Chris,%20I'm%20interested%20in%20building%20a%20project%20with%20you!"
               target="_blank"
               rel="noopener noreferrer"
               variant="whatsapp"

@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full lg:w-auto">
             <a
-              href="https://wa.me/2349053896589?text=Hi%20Chris,%20I'm%20interested%20in%20building%20a%20project%20with%20you!"
+              href="https://wa.me/2349030375493?text=Hi%20Chris,%20I'm%20interested%20in%20building%20a%20project%20with%20you!"
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-4 bg-[#39FF6A] text-[#0A0A0A] font-display font-bold uppercase tracking-wider text-center hover:bg-[#1E3AFF] hover:text-white transition-all shadow-[0_0_20px_rgba(57,255,106,0.2)] flex items-center justify-center gap-2"
@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
             </a>
 
             <a
-              href="mailto:chriseke234@gmail.com"
+              href="mailto:ekechristopher56@gmail.com"
               className="px-8 py-4 bg-[#0A0A0A] text-white border border-[#27272A] font-display font-bold uppercase tracking-wider text-center hover:border-[#1E3AFF] transition-colors flex items-center justify-center gap-2"
             >
               <span>Direct Email</span>

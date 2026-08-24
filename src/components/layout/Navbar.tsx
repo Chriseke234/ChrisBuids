@@ -58,7 +58,7 @@ export const Navbar: React.FC = () => {
         {/* CTA Button */}
         <div className="hidden md:block">
           <a
-            href="https://wa.me/2349053896589?text=Hi%20Chris,%20I'm%20interested%20in%20building%20a%20project%20with%20you!"
+            href="https://wa.me/2349030375493?text=Hi%20Chris,%20I'm%20interested%20in%20building%20a%20project%20with%20you!"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#39FF6A] text-[#0A0A0A] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#1E3AFF] hover:text-white transition-colors"
@@ -114,7 +114,7 @@ export const Navbar: React.FC = () => {
 
             <div className="pt-4">
               <a
-                href="https://wa.me/2349053896589?text=Hi%20Chris,%20I'm%20interested%20in%20building%20a%20project%20with%20you!"
+                href="https://wa.me/2349030375493?text=Hi%20Chris,%20I'm%20interested%20in%20building%20a%20project%20with%20you!"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}

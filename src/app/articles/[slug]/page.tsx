@@ -83,7 +83,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailProps) 
           Have an idea or need an engineering review of your current stack? Reach out directly via WhatsApp.
         </p>
         <a
-          href="https://wa.me/2349053896589?text=Hi%20Chris,%20I%20read%20your%20article%20and%20wanted%20to%20connect!"
+          href="https://wa.me/2349030375493?text=Hi%20Chris,%20I%20read%20your%20article%20and%20wanted%20to%20connect!"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-6 py-3 bg-[#39FF6A] text-[#0A0A0A] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#1E3AFF] hover:text-white transition-colors"
