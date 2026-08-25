@@ -143,19 +143,19 @@ export const PROJECTS: Project[] = [
     ],
     screenshots: [
       {
-        url: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=1200&q=80",
-        caption: "Live Geospatial Dashboard & Mapbox Route Matrix",
+        url: "/routeiq-dashboard.jpg",
+        caption: "Lagos Operations Command Center & Active Dispatch Matrix",
         type: "desktop",
+      },
+      {
+        url: "/routeiq-optimizer.png",
+        caption: "Route Planning Optimizer & Geospatial Map Matrix",
+        type: "flow",
       },
       {
         url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
         caption: "Mobile Driver Portal with Turn-by-Turn Telemetry",
         type: "mobile",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=1200&q=80",
-        caption: "FastAPI CVRP Solver Parameters & Fleet Configurator",
-        type: "flow",
       },
     ],
   },
