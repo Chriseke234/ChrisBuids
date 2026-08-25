@@ -154,8 +154,12 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-4 flex flex-col items-center justify-center p-8 glass-panel text-center space-y-4">
-            <div className="w-32 h-32 rounded-full border-2 border-[#39FF6A] bg-[#1E3AFF]/20 flex items-center justify-center text-4xl font-display font-black text-white shadow-[0_0_20px_rgba(57,255,106,0.3)]">
-              CB
+            <div className="w-36 h-36 rounded-full border-2 border-[#39FF6A] overflow-hidden shadow-[0_0_20px_rgba(57,255,106,0.3)] relative bg-[#0A0A0A]">
+              <img
+                src="/chris-avatar.jpg"
+                alt="Chris — AI Web & Digital Product Builder"
+                className="w-full h-full object-cover object-top"
+              />
             </div>
             <div>
               <h4 className="font-display font-bold text-lg text-white uppercase">Chris</h4>
