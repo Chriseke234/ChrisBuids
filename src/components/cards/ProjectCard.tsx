@@ -10,15 +10,31 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+  const primaryScreenshot = project.screenshots[0]?.url || "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80";
+
   return (
-    <div className="group relative bg-[#0A0A0A] border border-[#27272A] hover:border-[#1E3AFF] transition-all duration-300 flex flex-col justify-between p-6 sm:p-8">
-      {/* Top Bar */}
+    <div className="glass-panel glass-panel-hover group relative flex flex-col justify-between p-6 sm:p-8 border border-[#27272A] hover:border-[#1E3AFF]">
       <div>
+        {/* Top Bar */}
         <div className="flex items-center justify-between mb-4">
-          <span className="text-xs font-mono font-bold text-[#1E3AFF] tracking-widest uppercase">
+          <span className="text-xs font-mono font-bold text-[#1E3AFF] tracking-widest uppercase px-2.5 py-1 bg-[#1E3AFF]/10 border border-[#1E3AFF]/30">
             {project.category}
           </span>
           <span className="text-xs font-mono text-zinc-500">{project.year}</span>
+        </div>
+
+        {/* Screenshot Frame */}
+        <div className="relative w-full h-48 sm:h-56 mb-6 rounded border border-[#27272A] overflow-hidden group-hover:border-[#39FF6A] transition-colors bg-[#0A0A0A]">
+          <img
+            src={primaryScreenshot}
+            alt={project.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent opacity-80" />
+          <div className="absolute bottom-3 left-3 flex items-center gap-2 text-[10px] font-mono text-[#39FF6A] bg-[#0A0A0A]/90 px-2.5 py-1 border border-[#27272A]">
+            <AsteriskIcon size={10} color="#39FF6A" />
+            <span>{project.role}</span>
+          </div>
         </div>
 
         {/* Title */}

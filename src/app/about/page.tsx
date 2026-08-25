@@ -1,6 +1,7 @@
 import React from "react";
 import Metadata from "next";
 import { TechArsenal } from "@/components/ui/TechArsenal";
+import { WhyChrisBuilds } from "@/components/ui/WhyChrisBuilds";
 import { AsteriskIcon } from "@/components/ui/AsteriskIcon";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -142,6 +143,11 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Why ChrisBuilds Section */}
+      <div className="space-y-12 pt-8 border-t border-[#27272A]">
+        <WhyChrisBuilds />
       </div>
 
       {/* Tech Arsenal Component */}
