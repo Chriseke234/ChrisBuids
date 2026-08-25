@@ -30,6 +30,49 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "aurelia-grand-hotels",
+    title: "AURELIA GRAND HOTELS",
+    subtitle: "Luxury Hospitality & Direct Booking Engine",
+    category: "Luxury Hospitality / Web Design / Booking Engine",
+    year: "2024",
+    description: "A luxury hospitality digital experience featuring immersive suite previews, interactive amenity showcases, dynamic currency selector, and a seamless direct reservation booking flow.",
+    tags: ["Luxury Hospitality", "Web Design", "Booking Engine", "UX"],
+    bannerBg: "from-[#1E3AFF] to-[#0A0A0A]",
+    accentColor: "#39FF6A",
+    role: "Self-initiated concept build",
+    roleDetail: "Built independently to showcase luxury hospitality UI, fast booking flows, and high-converting brand aesthetics.",
+    overview: "Aurelia Grand Hotels is a premium digital web application designed for luxury hospitality brands. It combines elegant typography, fluid transitions, and a streamlined direct reservation engine to maximize commission-free direct room bookings.",
+    challenge: "Boutique luxury hotels frequently lose direct revenue to high-commission Online Travel Agencies (OTAs) due to outdated web booking interfaces, slow mobile rendering, and fragmented guest experience touchpoints.",
+    solution: "Engineered a high-contrast, ultra-responsive digital hospitality portal featuring dynamic suite customization, interactive guest amenity filters, multi-currency switching, and a frictionless 3-step checkout reservation flow.",
+    result: "Resulted in a high-speed luxury hospitality web experience optimized for direct room reservations, mobile guests, and brand prestige.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
+    liveUrl: "https://aureliagrand98.vercel.app",
+    featured: true,
+    flowSteps: [
+      { step: "01", title: "Suite Selection", desc: "Guest selects luxury room category & views interactive suite amenity gallery." },
+      { step: "02", title: "Dates & Guest Config", desc: "Interactive calendar checks live room availability & currency options." },
+      { step: "03", title: "Add-On Upgrades", desc: "Guests select spa, fine dining, or private airport transfer packages." },
+      { step: "04", title: "Direct Reservation", desc: "Instant reservation confirmation with zero third-party OTA commissions." },
+    ],
+    screenshots: [
+      {
+        url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+        caption: "Aurelia Grand Luxury Hero & Suite Preview Showcase",
+        type: "desktop",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
+        caption: "Mobile Suite Booking & Guest Amenities View",
+        type: "mobile",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80",
+        caption: "Direct Reservation Booking Engine & Add-On Selection",
+        type: "flow",
+      },
+    ],
+  },
+  {
     slug: "kavex",
     title: "KAVEX",
     subtitle: "Africa's B2B Export Marketplace",
