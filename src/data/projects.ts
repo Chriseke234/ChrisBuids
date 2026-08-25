@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
     ],
     screenshots: [
       {
-        url: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80",
+        url: "/kavex-hero.png",
         caption: "B2B Export Marketplace Catalog & Verified Supplier Directory",
         type: "desktop",
       },
