@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { motion, AnimatePresence } from "framer-motion";
 import { PROJECTS } from "@/data/projects";
 import { ProjectCard } from "@/components/cards/ProjectCard";
 import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
@@ -26,8 +27,25 @@ const RotatingArticleCarousel = dynamic(
   { ssr: false }
 );
 
+const ROTATING_WORDS = [
+  "Websites",
+  "AI Products",
+  "SaaS Platforms",
+  "Business Systems",
+];
+
 export default function HomePage() {
   const topProjects = PROJECTS.slice(0, 3);
+  const [wordIndex, setWordIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (isHovered) return;
+    const interval = setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
+    }, 2200);
+    return () => clearInterval(interval);
+  }, [isHovered]);
 
   return (
     <div className="w-full space-y-24 sm:space-y-32 pb-16 overflow-hidden">
@@ -44,9 +62,27 @@ export default function HomePage() {
             </span>
           </div>
 
-          {/* Upgraded Headline */}
-          <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white uppercase leading-[1.05]">
-            I turn early-stage ideas into <span className="text-[#1E3AFF]">real, working products</span>.
+          {/* Upgraded Headline with Rotating Words */}
+          <h1
+            className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white uppercase leading-[1.05]"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          >
+            I turn ideas into working{" "}
+            <span className="inline-block relative min-w-[280px] sm:min-w-[420px] text-left align-bottom h-[1.15em] overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={ROTATING_WORDS[wordIndex]}
+                  initial={{ opacity: 0, y: 35 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -35 }}
+                  transition={{ duration: 0.45, ease: "easeOut" }}
+                  className="absolute left-0 text-[#1E3AFF] underline decoration-[#39FF6A] underline-offset-8"
+                >
+                  {ROTATING_WORDS[wordIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </h1>
 
           {/* Upgraded Subhead */}

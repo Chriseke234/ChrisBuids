@@ -180,18 +180,36 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+        <div className="flex flex-wrap gap-4 w-full md:w-auto">
           <MagneticButton
-            href="https://wa.me/2349030375493?text=Hi%20Chris,%20let's%20discuss%20a%20project!"
+            href="https://api.whatsapp.com/send?phone=2349030375493&text=Hey%2C%20I%20got%20here%20from%20your%20website"
             target="_blank"
             rel="noopener noreferrer"
             variant="whatsapp"
           >
-            <span>WhatsApp Me</span>
+            <span>WhatsApp</span>
           </MagneticButton>
 
           <MagneticButton href="mailto:ekechristopher56@gmail.com" variant="outline">
-            <span>Send Email</span>
+            <span>Email</span>
+          </MagneticButton>
+
+          <MagneticButton
+            href="https://www.linkedin.com/in/christopher-eke-70373027b"
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="secondary"
+          >
+            <span>LinkedIn</span>
+          </MagneticButton>
+
+          <MagneticButton
+            href="https://instagram.com/chri_sbuilds"
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="outline"
+          >
+            <span>Instagram</span>
           </MagneticButton>
         </div>
       </div>

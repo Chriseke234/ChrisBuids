@@ -171,26 +171,63 @@ export const ProjectBriefForm: React.FC = () => {
         )}
 
         {/* Secondary Contact Options */}
-        <div className="mt-8 pt-8 border-t border-[#27272A] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-          <div className="flex items-center gap-3 text-zinc-400">
-            <span>Direct WhatsApp:</span>
+        <div className="mt-8 pt-8 border-t border-[#27272A] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
+          <div className="flex items-center gap-2 text-zinc-400">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#39FF6A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
             <a
-              href="https://wa.me/2349030375493?text=Hi%20Chris,%20I'm%20interested%20in%20building%20a%20project!"
+              href="https://api.whatsapp.com/send?phone=2349030375493&text=Hey%2C%20I%20got%20here%20from%20your%20website"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#39FF6A] font-bold hover:underline"
+              className="text-white hover:text-[#39FF6A] transition-colors"
             >
-              +234 903 037 5493
+              WhatsApp
             </a>
           </div>
 
-          <div className="flex items-center gap-3 text-zinc-400">
-            <span>Direct Email:</span>
+          <div className="flex items-center gap-2 text-zinc-400">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E3AFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
             <a
               href="mailto:ekechristopher56@gmail.com"
-              className="text-[#1E3AFF] font-bold hover:underline"
+              className="text-white hover:text-[#1E3AFF] transition-colors truncate"
             >
               ekechristopher56@gmail.com
+            </a>
+          </div>
+
+          <div className="flex items-center gap-2 text-zinc-400">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#39FF6A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect width="4" height="12" x="2" y="9"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+            <a
+              href="https://www.linkedin.com/in/christopher-eke-70373027b"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-[#39FF6A] transition-colors"
+            >
+              LinkedIn Profile
+            </a>
+          </div>
+
+          <div className="flex items-center gap-2 text-zinc-400">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E3AFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+            </svg>
+            <a
+              href="https://instagram.com/chri_sbuilds"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-[#1E3AFF] transition-colors"
+            >
+              @chri_sbuilds
             </a>
           </div>
         </div>

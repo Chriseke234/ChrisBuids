@@ -9,6 +9,7 @@ export interface Project {
   title: string;
   subtitle: string;
   category: string;
+  statusTag?: string; // e.g. "Concept Build" or "Active"
   year: string;
   description: string;
   tags: string[];
@@ -34,6 +35,7 @@ export const PROJECTS: Project[] = [
     title: "AURELIA GRAND HOTELS",
     subtitle: "Luxury Hospitality & Direct Booking Engine",
     category: "Luxury Hospitality / Web Design / Booking Engine",
+    statusTag: "Concept Build",
     year: "2024",
     description: "A luxury hospitality digital experience featuring immersive suite previews, interactive amenity showcases, dynamic currency selector, and a seamless direct reservation booking flow.",
     tags: ["Luxury Hospitality", "Web Design", "Booking Engine", "UX"],
@@ -77,6 +79,7 @@ export const PROJECTS: Project[] = [
     title: "KAVEX",
     subtitle: "Africa's B2B Export Marketplace",
     category: "Fintech / Marketplace / AI",
+    statusTag: "Concept Build",
     year: "2024",
     description: "Verified Nigerian export marketplace connecting sellers and products across agriculture, textiles, electronics, and industrial sectors with escrow-backed international payments and 24/7 AI trade assistance.",
     tags: ["Fintech", "Marketplace", "AI", "Escrow"],
@@ -110,7 +113,7 @@ export const PROJECTS: Project[] = [
         type: "mobile",
       },
       {
-        url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+        url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
         caption: "24/7 AI Sourcing & Quote Assistant Interface",
         type: "flow",
       },
@@ -121,6 +124,7 @@ export const PROJECTS: Project[] = [
     title: "ROUTEIQ",
     subtitle: "Geospatial Fleet Routing Engine for CVRP",
     category: "Logistics / AI / Optimization",
+    statusTag: "Concept Build",
     year: "2024",
     description: "Solving the Capacitated Vehicle Routing Problem (CVRP) tuned for unpredictable Nigerian road conditions, combining real-time driver tracking, automated dispatching, and AI route optimization.",
     tags: ["Logistics", "AI", "Optimization", "FastAPI"],
@@ -164,6 +168,7 @@ export const PROJECTS: Project[] = [
     title: "ASKMYDATA",
     subtitle: "Natural Language AI Analytics Platform",
     category: "AI Product / Analytics",
+    statusTag: "Concept Build",
     year: "2024",
     description: "AI-powered analytics engine allowing business teams to query structured databases in plain English and automatically generate live, interactive visualization dashboards.",
     tags: ["AI Product", "Analytics", "NLP", "DataViz"],
@@ -196,7 +201,7 @@ export const PROJECTS: Project[] = [
         type: "mobile",
       },
       {
-        url: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80",
+        url: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80",
         caption: "SQL Compiler Output & Guardrail Verification Terminal",
         type: "flow",
       },
@@ -207,6 +212,7 @@ export const PROJECTS: Project[] = [
     title: "JESUS ENVOYS CHURCH",
     subtitle: "Community Outreach & Interactive Service Hub",
     category: "Web Design / Community",
+    statusTag: "Concept Build",
     year: "2023",
     description: "A modern, community-first web platform built to maximize church outreach, streamline Sunday service streaming, manage event registrations, and facilitate online tithing.",
     tags: ["Web Design", "Community", "UX", "Media"],
