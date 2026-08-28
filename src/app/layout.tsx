@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     title: "ChrisBuilds | AI Web & Digital Product Builder",
     description: "I help founders turn ideas into scalable, conversion-focused products.",
   },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+  },
 };
 
 export default function RootLayout({
