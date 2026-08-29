@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     description: "I help founders turn ideas into scalable, conversion-focused products.",
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+    google: "XKCwkYTwrwJEU8qnseZcxKZQh36VjtZ8dzsv4IVNzyk",
   },
 };
 
