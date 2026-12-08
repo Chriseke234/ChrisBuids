@@ -34,6 +34,9 @@ const ROTATING_WORDS = [
   "Business Systems",
 ];
 
+// Emil Kowalski ease-out curve for crisp, responsive UI transitions
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
+
 export default function HomePage() {
   const topProjects = PROJECTS.slice(0, 3);
   const [wordIndex, setWordIndex] = useState(0);
@@ -43,58 +46,61 @@ export default function HomePage() {
     if (isHovered) return;
     const interval = setInterval(() => {
       setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
-    }, 2200);
+    }, 2400);
     return () => clearInterval(interval);
   }, [isHovered]);
 
   return (
-    <div className="w-full space-y-24 sm:space-y-32 pb-16 overflow-hidden">
-      {/* SECTION 1: HERO */}
-      <section className="relative min-h-[88vh] flex items-center justify-center pt-12 pb-20 px-4 sm:px-6 lg:px-8 border-b border-[#27272A]/50 bg-grid-pattern">
+    <div className="w-full space-y-24 sm:space-y-32 pb-16 overflow-x-clip">
+      {/* SECTION 1: HERO (svh prevents mobile URL-bar layout shift) */}
+      <section className="relative min-h-[86svh] flex items-center justify-center pt-12 pb-20 px-4 sm:px-6 lg:px-8 border-b border-white/[0.08] bg-grid-pattern">
         <HeroCanvas />
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 glass-panel">
-            <AsteriskIcon size={14} color="#39FF6A" spin />
-            <span className="font-mono text-xs text-[#39FF6A] uppercase tracking-widest font-bold">
-              Available for New Product Engineering
+        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-7">
+          {/* Status Pill */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#39FF6A] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#39FF6A]" />
+            </span>
+            <span className="font-mono text-xs text-zinc-200 tracking-wide">
+              Available for new product engineering
             </span>
           </div>
 
-          {/* Upgraded Headline with Rotating Words */}
+          {/* Headline with blur-masked rotating words */}
           <h1
-            className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white uppercase leading-[1.05]"
+            className="font-display font-semibold text-4xl sm:text-6xl lg:text-[4.25rem] tracking-[-0.035em] text-white leading-[1.08]"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
-            I turn ideas into working{" "}
-            <span className="inline-block relative min-w-[280px] sm:min-w-[420px] text-left align-bottom h-[1.15em] overflow-hidden">
+            <span className="block">I turn ideas into working</span>
+            <span className="inline-flex justify-center relative min-w-[260px] sm:min-w-[440px] h-[1.22em] overflow-hidden align-bottom mt-1">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={ROTATING_WORDS[wordIndex]}
-                  initial={{ opacity: 0, y: 35 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -35 }}
-                  transition={{ duration: 0.45, ease: "easeOut" }}
-                  className="absolute left-0 text-[#1E3AFF] underline decoration-[#39FF6A] underline-offset-8"
+                  initial={{ opacity: 0, y: 18, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -18, filter: "blur(4px)" }}
+                  transition={{ duration: 0.28, ease: EASE_OUT }}
+                  className="text-[#39FF6A] whitespace-nowrap"
                 >
-                  {ROTATING_WORDS[wordIndex]}
+                  {ROTATING_WORDS[wordIndex]}.
                 </motion.span>
               </AnimatePresence>
             </span>
           </h1>
 
-          {/* Upgraded Subhead */}
-          <p className="font-mono text-base sm:text-xl text-zinc-300 max-w-3xl mx-auto leading-relaxed">
+          {/* Readable 65ch Subhead */}
+          <p className="font-sans text-base sm:text-lg text-zinc-400 max-w-[60ch] mx-auto leading-relaxed">
             AI Web &amp; Digital Product Builder — helping founders go from concept to launch with modern architecture, AI integration, and interfaces people actually trust.
           </p>
 
-          {/* Upgraded CTA Pair */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4 z-20 relative">
+          {/* Dominant CTA Pair */}
+          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3 z-20 relative">
             <MagneticButton href="#start-project" variant="whatsapp">
               <span className="flex items-center gap-2">
-                Start a Project
+                <span>Start a Project</span>
                 <AsteriskIcon size={14} color="#0A0A0A" />
               </span>
             </MagneticButton>
@@ -111,108 +117,112 @@ export default function HomePage() {
         <MarqueeStrip />
       </section>
 
-      {/* SECTION 3: TOP PROJECTS (WITH SCREENSHOT FRAMES) */}
-      <section id="top-projects" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#27272A]">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#1E3AFF] uppercase tracking-widest mb-1">
-              <AsteriskIcon size={14} color="#1E3AFF" />
+      {/* SECTION 3: TOP PROJECTS */}
+      <section id="top-projects" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-white/[0.08]">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#39FF6A] uppercase tracking-wider">
+              <AsteriskIcon size={12} color="#39FF6A" />
               <span>Selected Case Studies</span>
             </div>
-            <h2 className="font-display font-black text-3xl sm:text-5xl text-white uppercase tracking-tight">
+            <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.03em]">
               Top Projects
             </h2>
           </div>
 
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#39FF6A] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-sans font-medium text-zinc-300 hover:text-[#39FF6A] transition-colors duration-200"
           >
-            <span>View All Case Studies</span>
-            <AsteriskIcon size={14} color="currentColor" />
+            <span>View all case studies</span>
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
           {topProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
 
-        <div className="text-center pt-4">
+        <div className="text-center pt-2">
           <MagneticButton href="/projects" variant="primary">
-            Explore All Case Studies
+            Show More Projects
           </MagneticButton>
         </div>
       </section>
 
-      {/* NEW SECTION 4: WHAT I BUILD */}
+      {/* SECTION 4: WHAT I BUILD */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <WhatIBuild />
       </section>
 
-      {/* NEW SECTION 5: HOW I WORK */}
+      {/* SECTION 5: HOW I WORK */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <HowIWork />
       </section>
 
-      {/* NEW SECTION 6: WHY CHRISBUILDS? */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-grid-pattern-blue py-8 rounded">
+      {/* SECTION 6: WHY CHRISBUILDS? */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-grid-pattern-blue py-10 rounded-2xl border border-white/[0.05]">
         <WhyChrisBuilds />
       </section>
 
       {/* SECTION 7: ABOUT ME PREVIEW */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="glass-panel p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center hover:border-[#1E3AFF] transition-colors relative overflow-hidden">
-          <div className="lg:col-span-8 space-y-6">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#39FF6A] uppercase tracking-widest">
-              <AsteriskIcon size={14} color="#39FF6A" spin />
+        <div className="glass-panel glass-panel-hover p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative overflow-hidden">
+          <div className="lg:col-span-8 space-y-5">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#39FF6A] uppercase tracking-wider">
+              <AsteriskIcon size={12} color="#39FF6A" spin />
               <span>About Chris</span>
             </div>
 
-            <blockquote className="font-display font-black text-2xl sm:text-4xl text-white leading-tight uppercase">
+            <blockquote className="font-display font-semibold text-2xl sm:text-3xl lg:text-[2.125rem] text-white leading-[1.2] tracking-[-0.025em]">
               &ldquo;I bridge the gap between an idea and a working product. I don&apos;t just design interfaces — I build things that are fast, functional, and built to make money for the people who hire me.&rdquo;
             </blockquote>
 
-            <p className="font-mono text-sm text-zinc-300 leading-relaxed max-w-2xl">
+            <p className="font-sans text-base text-zinc-400 leading-relaxed max-w-[62ch]">
               Based in Nigeria, working with ambitious founders worldwide to ship high-converting web applications, mobile platforms, and automated AI pipelines.
             </p>
 
-            <div>
+            <div className="pt-1">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[#39FF6A] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 font-sans text-sm font-medium text-[#39FF6A] hover:text-white transition-colors duration-200"
               >
-                <span>Read Full Bio &amp; Positioning</span>
-                <AsteriskIcon size={14} color="currentColor" />
+                <span>Read full bio &amp; positioning</span>
+                <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-4 flex flex-col items-center justify-center p-8 glass-panel text-center space-y-4">
-            <div className="w-36 h-36 rounded-full border-2 border-[#39FF6A] overflow-hidden shadow-[0_0_20px_rgba(57,255,106,0.3)] relative bg-[#0A0A0A]">
+          <div className="lg:col-span-4 flex flex-col items-center justify-center p-7 rounded-xl bg-white/[0.02] border border-white/[0.08] text-center space-y-4">
+            <div className="w-32 h-32 shrink-0 rounded-full ring-1 ring-white/15 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.5)] relative bg-[#0A0A0A]">
               <img
                 src="/chris-avatar.jpg"
                 alt="Chris — AI Web & Digital Product Builder"
                 className="w-full h-full object-cover object-top"
               />
             </div>
-            <div>
-              <h4 className="font-display font-bold text-lg text-white uppercase">Chris</h4>
-              <p className="font-mono text-xs text-[#1E3AFF] uppercase">AI Web &amp; Digital Product Builder</p>
+            <div className="space-y-1">
+              <h4 className="font-display font-semibold text-lg text-white tracking-[-0.02em]">
+                Chris Eke
+              </h4>
+              <p className="font-mono text-xs text-zinc-400">
+                AI Web &amp; Digital Product Builder
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* SECTION 8: TECH ARSENAL */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="pb-4 border-b border-[#27272A]">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#1E3AFF] uppercase tracking-widest mb-1">
-            <AsteriskIcon size={14} color="#1E3AFF" />
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="pb-5 border-b border-white/[0.08] space-y-1.5">
+          <div className="flex items-center gap-2 text-xs font-mono text-[#39FF6A] uppercase tracking-wider">
+            <AsteriskIcon size={12} color="#39FF6A" />
             <span>Capability Breakdown</span>
           </div>
-          <h2 className="font-display font-black text-3xl sm:text-5xl text-white uppercase tracking-tight">
+          <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.03em]">
             Tech Arsenal
           </h2>
         </div>
@@ -221,13 +231,13 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 9: FAQ ACCORDION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center space-y-2">
-          <div className="flex items-center justify-center gap-2 text-xs font-mono text-[#39FF6A] uppercase tracking-widest">
-            <AsteriskIcon size={14} color="#39FF6A" spin />
+          <div className="flex items-center justify-center gap-2 text-xs font-mono text-[#39FF6A] uppercase tracking-wider">
+            <AsteriskIcon size={12} color="#39FF6A" spin />
             <span>Got Questions?</span>
           </div>
-          <h2 className="font-display font-black text-3xl sm:text-5xl text-white uppercase tracking-tight">
+          <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.03em]">
             Common Questions
           </h2>
         </div>
@@ -236,32 +246,32 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 10: ARTICLES PREVIEW (3D CAROUSEL) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#27272A]">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#1E3AFF] uppercase tracking-widest mb-1">
-              <AsteriskIcon size={14} color="#1E3AFF" />
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-white/[0.08]">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#39FF6A] uppercase tracking-wider">
+              <AsteriskIcon size={12} color="#39FF6A" />
               <span>Insights &amp; Engineering</span>
             </div>
-            <h2 className="font-display font-black text-3xl sm:text-5xl text-white uppercase tracking-tight">
+            <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.03em]">
               Articles &amp; Writings
             </h2>
           </div>
 
           <Link
             href="/articles"
-            className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#39FF6A] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-sans font-medium text-zinc-300 hover:text-[#39FF6A] transition-colors duration-200"
           >
-            <span>Browse All Articles</span>
-            <AsteriskIcon size={14} color="currentColor" />
+            <span>Browse all articles</span>
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
 
         <RotatingArticleCarousel />
       </section>
 
-      {/* UPGRADED SECTION 11: CONTACT PROJECT BRIEF FORM */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      {/* SECTION 11: CONTACT PROJECT BRIEF FORM */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <ProjectBriefForm />
       </section>
     </div>

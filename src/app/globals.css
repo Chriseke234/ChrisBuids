@@ -1,37 +1,90 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: var(--font-archivo), sans-serif;
-  --font-mono: var(--font-space-grotesk), monospace;
-  
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
   --color-brand-blue: #1e3aff;
   --color-brand-green: #39ff6a;
   --color-brand-green-dark: #10b981;
   --color-bg-dark: #0a0a0a;
-  --color-border-dark: #27272a;
+  --color-surface-dark: #111113;
+  --color-border-dark: rgba(255, 255, 255, 0.08);
 }
 
 :root {
   --background: #0a0a0a;
-  --foreground: #ffffff;
+  --foreground: #ededed;
+  --muted-foreground: #a1a1aa;
+  /* Emil Kowalski custom easing curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Mobile-native & typography baseline */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-space-grotesk), monospace;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
   margin: 0;
   padding: 0;
 }
 
-/* Custom selections */
-::selection {
-  background-color: #1e3aff;
-  color: #39ff6a;
+/* Typography refinement: tight tracking on headings, readable measure on body */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+  letter-spacing: -0.025em;
 }
 
-/* Custom scrollbar for brutalist look */
+p {
+  text-wrap: pretty;
+}
+
+/* Prevent iOS auto-zoom on form controls */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+/* Eliminate 300ms tap delay & accidental long-press text selection on controls */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Tabular numerals helper for numbers, years, and step indices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom selections */
+::selection {
+  background-color: rgba(30, 58, 255, 0.85);
+  color: #ffffff;
+}
+
+/* Refined minimal dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -39,68 +92,100 @@ body {
   background: #0a0a0a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e3aff;
-  border: 1px solid #39ff6a;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #39ff6a;
-}
-
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 /* Custom keyframes/helpers for micro-animations */
 @keyframes pulse-slow {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 0.45; transform: scale(0.95); }
 }
 
 .animate-pulse-slow {
-  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: pulse-slow 3s var(--ease-in-out) infinite;
 }
 
-/* Text animation keyframe for rotating badge */
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
 .animate-spin-slow {
-  animation: spin-slow 20s linear infinite;
+  animation: spin-slow 24s linear infinite;
 }
 
-/* Subtle Technical Grid Background Pattern */
+/* Subtle Technical Grid Background Pattern (3-4% opacity) */
 .bg-grid-pattern {
   background-size: 36px 36px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 }
 
 .bg-grid-pattern-blue {
   background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(30, 58, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 58, 255, 0.08) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(30, 58, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 255, 0.06) 1px, transparent 1px);
 }
 
-/* Glass-morphism Panels */
+/* Glass-morphism Panels with subtle hairline top highlight */
 .glass-panel {
-  background: rgba(10, 10, 10, 0.75);
+  background: rgba(17, 17, 19, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px 0 rgba(0, 0, 0, 0.4);
 }
 
+/* Explicit property transitions (never transition: all) */
 .glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
 }
 
-.glass-panel-hover:hover {
-  background: rgba(15, 15, 18, 0.85);
-  border-color: rgba(30, 58, 255, 0.5);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 0 0 15px 0 rgba(30, 58, 255, 0.15);
+/* Gate hover effects behind fine-pointer media query to prevent sticky mobile hover */
+@media (hover: hover) and (pointer: fine) {
+  .glass-panel-hover:hover {
+    background: rgba(22, 22, 26, 0.85);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+      0 12px 32px -8px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(30, 58, 255, 0.2);
+  }
 }
 
+/* Eased multi-stop image fade to eliminate hard gradient edges */
+.eased-fade-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.92) 0%,
+    rgba(10, 10, 10, 0.68) 28%,
+    rgba(10, 10, 10, 0.32) 56%,
+    rgba(10, 10, 10, 0.08) 80%,
+    transparent 100%
+  );
+}
+
+/* Respect user reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
